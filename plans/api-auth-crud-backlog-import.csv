@@ -1,0 +1,55 @@
+Issue ID,Issue Type,Summary,Description,Priority,Epic Name,Epic Link,Depends On,Labels
+EPIC-1,Epic,Fundament i baseline runtime,"Uruchamialny szkielet API, Prisma, middleware i test harness.",P0,Fundament i baseline runtime,,,api-auth-crud;backend
+EPIC-2,Epic,Auth register verify login me,"Minimalny pion auth end-to-end.",P0,Auth register verify login me,,,api-auth-crud;auth
+EPIC-3,Epic,Sesje i odzyskiwanie konta,"Lifecycle sesji, refresh, logout-all, recovery, lockout i rate limiting.",P0,Sesje i odzyskiwanie konta,,,api-auth-crud;auth;security
+EPIC-4,Epic,Publiczny odczyt katalogu,"Publiczne list/detail dla kategorii i produktow.",P0,Publiczny odczyt katalogu,,,api-auth-crud;catalog
+EPIC-5,Epic,CRUD kategorii tree ownership,"Write flow kategorii z ownership i drzewem.",P0,CRUD kategorii tree ownership,,,api-auth-crud;categories
+EPIC-6,Epic,CRUD produktow ownership domain,"Write flow produktow z walidacjami domenowymi.",P0,CRUD produktow ownership domain,,,api-auth-crud;products
+EPIC-7,Epic,Admin users i hardening,"Admin users CRUD i domkniecie jakosci release.",P0,Admin users i hardening,,,api-auth-crud;admin;release
+B-001,Task,Zainicjalizowac projekt Node TS Express z api v1,"Dzialajace API z bazowym routingiem.",P0,,EPIC-1,,api-auth-crud;setup
+B-002,Task,Skonfigurowac Prisma SQLite i migracje bazowe,"Pierwsza migracja i klient Prisma.",P0,,EPIC-1,B-001,api-auth-crud;database
+B-003,Task,Wdrozyc globalny error handler i standard bledow,"Spojny kontrakt bledow 4xx i 5xx.",P0,,EPIC-1,B-001,api-auth-crud;api
+B-004,Task,Dodac walidacje payloadow requestow,"Odrzucanie niepoprawnych danych wejsciowych.",P0,,EPIC-1,B-001,api-auth-crud;validation
+B-005,Task,Skonfigurowac CORS cross-domain i cookies policy,"Poprawna komunikacja frontend i API.",P0,,EPIC-1,B-001,api-auth-crud;security
+B-006,Task,Dodac Vitest Supertest i test smoke health,"Zielony baseline testowy.",P0,,EPIC-1,B-001,api-auth-crud;testing
+B-101,Task,Zaadaptowac model User pod auth,"Role, status weryfikacji i bezpieczne hasla.",P0,,EPIC-2,B-002,api-auth-crud;auth
+B-102,Task,Zaimplementowac POST auth register,"Tworzenie konta z domyslna rola User.",P0,,EPIC-2,"B-101;B-004",api-auth-crud;auth
+B-103,Task,Zaimplementowac token verify one-time TTL 15,"Bezpieczny token weryfikacyjny.",P0,,EPIC-2,B-101,api-auth-crud;auth;security
+B-104,Task,Zintegrowac Resend do maila weryfikacyjnego,"Mail verify wysylany po rejestracji.",P1,,EPIC-2,B-103,api-auth-crud;email
+B-105,Task,Zaimplementowac POST auth verify-email,"Aktywacja konta przez token.",P0,,EPIC-2,B-103,api-auth-crud;auth
+B-106,Task,Zaimplementowac POST auth login i cookies JWT,"Logowanie zgodne z polityka verified.",P0,,EPIC-2,"B-101;B-005",api-auth-crud;auth
+B-107,Task,Zaimplementowac GET auth me,"Odczyt tozsamosci zalogowanego usera.",P1,,EPIC-2,B-106,api-auth-crud;auth
+B-108,Task,Testy integracyjne register verify login me,"Zielony pion auth.",P0,,EPIC-2,"B-102;B-105;B-106;B-107;B-006",api-auth-crud;testing
+B-109,Task,Testy jednostkowe serwisu auth,"Hasla walidacje i scenariusze bledow.",P1,,EPIC-2,"B-101;B-102;B-106",api-auth-crud;testing
+B-201,Task,Zaimplementowac serwis sesji i hash refresh tokena,"Trwale sesje usera.",P0,,EPIC-3,"B-002;B-106",api-auth-crud;auth;sessions
+B-202,Task,Zaimplementowac POST auth refresh z rotacja,"Odswiezanie sesji zgodne z polityka.",P0,,EPIC-3,B-201,api-auth-crud;auth;sessions
+B-203,Task,Dodac wykrywanie reuse refresh i revoke all,"Ochrona przed przejeciem tokena.",P1,,EPIC-3,B-202,api-auth-crud;security
+B-204,Task,Zaimplementowac POST auth logout-all,"Globalne wylogowanie.",P0,,EPIC-3,B-201,api-auth-crud;auth;sessions
+B-205,Task,Zaimplementowac lockout po 5 probach na 30 min,"Ochrona brute-force.",P0,,EPIC-3,B-106,api-auth-crud;security
+B-206,Task,Dodac rate limiting dla endpointow auth,"Ograniczenie naduzyc.",P0,,EPIC-3,B-001,api-auth-crud;security
+B-207,Task,Zaimplementowac POST auth forgot-password,"Start recovery flow.",P0,,EPIC-3,"B-103;B-104",api-auth-crud;auth;email
+B-208,Task,Zaimplementowac POST auth reset-password,"Finalizacja recovery flow.",P0,,EPIC-3,B-207,api-auth-crud;auth
+B-209,Task,Testy integracyjne i jednostkowe sesji recovery,"Zielony security slice.",P0,,EPIC-3,"B-202;B-204;B-205;B-206;B-208",api-auth-crud;testing
+B-301,Task,Zaimplementowac paginacje i sortowanie list API,"Spojny model listowania.",P0,,EPIC-4,B-003,api-auth-crud;api
+B-302,Task,Zaimplementowac GET categories public tree,"Publiczny tree categories.",P0,,EPIC-4,"B-002;B-301",api-auth-crud;categories
+B-303,Task,Zaimplementowac GET categories detail public,"Publiczny detail kategorii.",P1,,EPIC-4,B-302,api-auth-crud;categories
+B-304,Task,Zaimplementowac GET products public z filtrami,"Publiczna lista produktow.",P0,,EPIC-4,"B-002;B-301",api-auth-crud;products
+B-305,Task,Zaimplementowac GET products detail public,"Publiczny detail produktu.",P1,,EPIC-4,B-304,api-auth-crud;products
+B-306,Task,Testy integracyjne publicznego odczytu,"Zielony read-only slice.",P0,,EPIC-4,"B-302;B-303;B-304;B-305",api-auth-crud;testing
+B-401,Task,Zaimplementowac auth context i policy role ownership,"Wspolna autoryzacja write endpointow.",P0,,EPIC-5,B-106,api-auth-crud;security
+B-402,Task,Zaimplementowac POST categories ownership parentId,"Tworzenie kategorii z ownership.",P0,,EPIC-5,"B-401;B-004",api-auth-crud;categories
+B-403,Task,Zaimplementowac PATCH categories z blokada userId,"Edycja zgodna z polityka.",P0,,EPIC-5,B-402,api-auth-crud;categories
+B-404,Task,Zaimplementowac DELETE categories z blokada produktow,"Integralnosc danych.",P0,,EPIC-5,B-402,api-auth-crud;categories
+B-405,Task,Egzekwowac admin user ownership w categories,"Poprawny model uprawnien.",P0,,EPIC-5,"B-401;B-402;B-403;B-404",api-auth-crud;security
+B-406,Task,Testy integracyjne ownership role delete block categories,"Zielony category write slice.",P0,,EPIC-5,"B-403;B-404;B-405",api-auth-crud;testing
+B-501,Task,Zaimplementowac POST products price currency stock,"Tworzenie produktow zgodne z domena.",P0,,EPIC-6,"B-401;B-004;B-304",api-auth-crud;products
+B-502,Task,Zaimplementowac PATCH products z blokada ownership,"Edycja zgodna z ownership.",P0,,EPIC-6,B-501,api-auth-crud;products
+B-503,Task,Zaimplementowac DELETE products z policy owner admin,"Usuwanie zgodne z RBAC.",P0,,EPIC-6,B-501,api-auth-crud;products
+B-504,Task,Egzekwowac relacje product nalezy do jednej category,"Poprawna integralnosc relacji.",P0,,EPIC-6,B-501,api-auth-crud;products
+B-505,Task,Testy integracyjne ownership role walidacje products,"Zielony product write slice.",P0,,EPIC-6,"B-502;B-503;B-504",api-auth-crud;testing
+B-601,Task,Zaimplementowac GET users list detail admin only,"Read users dla admina.",P0,,EPIC-7,"B-401;B-301",api-auth-crud;admin
+B-602,Task,Zaimplementowac PATCH DELETE users admin only,"Write users dla admina.",P0,,EPIC-7,B-601,api-auth-crud;admin
+B-603,Task,Ujednolicic kontrakt bledow i mapowanie HTTP,"Spojne API contracts.",P1,,EPIC-7,"B-003;B-602",api-auth-crud;api
+B-604,Task,Dodac logi audytowe auth flow,"Podstawowa observability.",P1,,EPIC-7,B-209,api-auth-crud;observability
+B-606,Task,Rozszerzyc pokrycie testowe scenariuszy krytycznych,"Brak luk w krytycznych flow.",P0,,EPIC-7,"B-602;B-603",api-auth-crud;testing
+B-605,Task,Uruchomic pelna suite unit integration i domknac regresje,"Stabilny release candidate.",P0,,EPIC-7,B-606,api-auth-crud;testing;release
